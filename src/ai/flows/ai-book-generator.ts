@@ -45,7 +45,7 @@ const generateBookFlow = ai.defineFlow(
                 },
                 {
                     category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-                    threshold: 'BLOCK_LOW_AND_ABOVE',
+                    threshold: 'BLOCK_MEDIUM_AND_ABOVE',
                 },
                 {
                     category: 'HARM_CATEGORY_HARASSMENT',

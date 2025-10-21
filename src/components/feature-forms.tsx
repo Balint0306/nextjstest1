@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useFormStatus, useActionState } from 'react-dom';
+import { useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -148,7 +149,7 @@ export function SceneWriterForm({ action }: { action: any }) {
         action={action}
         schema={sceneSchema}
         fields={[
-            { name: 'worldBuilding', label: 'Világépítés Részletei', placeholder: 'Írd le a világodat, mágiarendszereket, technológiát stb.', type: 'textarea' },
+            { name: 'worldBuildingDetails', label: 'Világépítés Részletei', placeholder: 'Írd le a világodat, mágiarendszereket, technológiát stb.', type: 'textarea' },
             { name: 'sceneDescription', label: 'Jelenet Leírása', placeholder: 'Mi történik ebben a jelenetben? Ki van ott? Mi a cél?', type: 'textarea' },
         ]}
         title="AI-asszisztált Jelenetíró"

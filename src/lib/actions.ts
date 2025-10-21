@@ -71,7 +71,7 @@ export async function writeSceneAction(
     formData: FormData
 ): Promise<FormState> {
     const validatedFields = sceneSchema.safeParse({
-        worldBuildingDetails: formData.get('worldBuilding'),
+        worldBuildingDetails: formData.get('worldBuildingDetails'),
         sceneDescription: formData.get('sceneDescription'),
     });
     

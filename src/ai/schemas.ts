@@ -67,6 +67,7 @@ export type AiFeedbackOnTextOutput = z.infer<typeof AiFeedbackOnTextOutputSchema
 export const GenerateBookInputSchema = z.object({
     prompt: z.string().describe('A detailed prompt outlining the book idea, including genre, plot points, character archetypes, and desired tone.'),
     numPages: z.number().describe('The desired number of pages for the book.'),
+    numChapters: z.number().describe('The desired number of chapters for the book.'),
 });
 export type GenerateBookInput = z.infer<typeof GenerateBookInputSchema>;
 
@@ -109,4 +110,5 @@ export const feedbackSchema = z.object({
 export const bookGeneratorSchema = z.object({
     prompt: z.string().min(1, 'Az ötlet megadása kötelező.'),
     numPages: z.coerce.number().min(5).max(100),
+    numChapters: z.coerce.number().min(1).max(50),
 });

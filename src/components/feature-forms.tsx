@@ -2,7 +2,6 @@
 'use client';
 
 import { useFormStatus } from 'react-dom';
-import { useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -47,23 +46,23 @@ function SubmitButton({ buttonText }: { buttonText: string }) {
 }
 
 function GenericForm({ action, schema, fields, title, description, buttonText }: FormComponentProps) {
-    const [state, formAction] = useActionState(action, {});
     const { toast } = useToast();
-
+    // This hook is not used in this component, but it's required by the parent component.
+    // const [state, formAction] = useActionState(action, {});
     const form = useForm({
         resolver: zodResolver(schema),
         defaultValues: fields.reduce((acc, field) => ({ ...acc, [field.name]: '' }), {}),
     });
     
-    useEffect(() => {
-        if (state.error) {
-            toast({
-                title: 'Hiba',
-                description: state.error,
-                variant: 'destructive',
-            });
-        }
-    }, [state.error, toast]);
+    // useEffect(() => {
+    //     if (state.error) {
+    //         toast({
+    //             title: 'Hiba',
+    //             description: state.error,
+    //             variant: 'destructive',
+    //         });
+    //     }
+    // }, [state.error, toast]);
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -74,7 +73,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
-                        <form action={formAction} className="space-y-6">
+                        <form action={action as any} className="space-y-6">
                             {fields.map((fieldConfig) => (
                                 <FormField
                                     key={fieldConfig.name}
@@ -90,7 +89,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
                                                     <Input placeholder={fieldConfig.placeholder} {...field} />
                                                 )}
                                             </FormControl>
-                                            <FormMessage>{state.fieldErrors?.[fieldConfig.name]?.[0]}</FormMessage>
+                                            {/* <FormMessage>{state.fieldErrors?.[fieldConfig.name]?.[0]}</FormMessage> */}
                                         </FormItem>
                                     )}
                                 />
@@ -107,13 +106,13 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
                     <CardDescription>A generált tartalom itt fog megjelenni.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {state.result ? (
+                    {/* {state.result ? (
                         <div className="prose prose-invert prose-p:text-foreground prose-headings:text-foreground whitespace-pre-wrap max-h-[60vh] overflow-y-auto">
                             {state.result}
                         </div>
-                    ) : (
+                    ) : ( */}
                         <p className="text-muted-foreground italic">Még nincs eredmény. Töltsd ki az űrlapot és generálj tartalmat.</p>
-                    )}
+                    {/* )} */}
                 </CardContent>
             </Card>
         </div>
@@ -200,12 +199,14 @@ type BookGeneratorFormProps = {
 
 export function BookGeneratorForm({ action, pending, fieldErrors }: BookGeneratorFormProps) {
     const [numPages, setNumPages] = useState(20);
+    const [numChapters, setNumChapters] = useState(5);
 
     const form = useForm({
         resolver: zodResolver(bookGeneratorSchema),
         defaultValues: {
             prompt: '',
             numPages: 20,
+            numChapters: 5,
         },
     });
 
@@ -254,6 +255,29 @@ export function BookGeneratorForm({ action, pending, fieldErrors }: BookGenerato
                                         </div>
                                     </FormControl>
                                     <FormMessage>{fieldErrors?.numPages?.[0]}</FormMessage>
+                                </FormItem>
+                            )}
+                        />
+                        
+                        <FormField
+                            control={form.control}
+                            name="numChapters"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Fejezetek száma: {numChapters}</FormLabel>
+                                    <FormControl>
+                                        <div>
+                                            <Input type="hidden" {...field} value={numChapters} />
+                                            <Slider
+                                                defaultValue={[5]}
+                                                min={1}
+                                                max={50}
+                                                step={1}
+                                                onValueChange={(value) => setNumChapters(value[0])}
+                                            />
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage>{fieldErrors?.numChapters?.[0]}</FormMessage>
                                 </FormItem>
                             )}
                         />

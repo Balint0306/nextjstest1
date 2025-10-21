@@ -150,6 +150,7 @@ export async function generateBookAction(
     const validatedFields = bookGeneratorSchema.safeParse({
         prompt: formData.get('prompt'),
         numPages: formData.get('numPages'),
+        numChapters: formData.get('numChapters'),
     });
 
     if (!validatedFields.success) {

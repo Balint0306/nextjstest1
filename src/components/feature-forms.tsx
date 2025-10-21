@@ -51,7 +51,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
     useEffect(() => {
         if (state.error) {
             toast({
-                title: 'Error',
+                title: 'Hiba',
                 description: state.error,
                 variant: 'destructive',
             });
@@ -96,8 +96,8 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
 
             <Card className="sticky top-20">
                 <CardHeader>
-                    <CardTitle className="font-headline">Result</CardTitle>
-                    <CardDescription>The generated content will appear here.</CardDescription>
+                    <CardTitle className="font-headline">Eredmény</CardTitle>
+                    <CardDescription>A generált tartalom itt fog megjelenni.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     {state.result ? (
@@ -105,7 +105,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
                             {state.result}
                         </div>
                     ) : (
-                        <p className="text-muted-foreground italic">No result yet. Fill out the form and generate content.</p>
+                        <p className="text-muted-foreground italic">Még nincs eredmény. Töltsd ki az űrlapot és generálj tartalmat.</p>
                     )}
                 </CardContent>
             </Card>
@@ -115,23 +115,23 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
 
 // Schemas
 const storySchema = z.object({
-  genre: z.string().min(3, 'Genre must be at least 3 characters.'),
-  keywords: z.string().min(3, 'Keywords must be at least 3 characters.'),
+  genre: z.string().min(3, 'A műfajnak legalább 3 karakter hosszúnak kell lennie.'),
+  keywords: z.string().min(3, 'A kulcsszavaknak legalább 3 karakter hosszúnak kell lenniük.'),
 });
 
 const sceneSchema = z.object({
-  worldBuilding: z.string().min(10, 'World-building details must be at least 10 characters.'),
-  sceneDescription: z.string().min(10, 'Scene description must be at least 10 characters.'),
+  worldBuilding: z.string().min(10, 'A világépítés részleteinek legalább 10 karakter hosszúnak kell lenniük.'),
+  sceneDescription: z.string().min(10, 'A jelenet leírásának legalább 10 karakter hosszúnak kell lennie.'),
 });
 
 const novelSchema = z.object({
-    genre: z.string().min(3, 'Genre must be at least 3 characters.'),
-    plotSummary: z.string().min(20, 'Plot summary must be at least 20 characters.'),
-    characterProfiles: z.string().min(20, 'Character profiles must be at least 20 characters.'),
+    genre: z.string().min(3, 'A műfajnak legalább 3 karakter hosszúnak kell lennie.'),
+    plotSummary: z.string().min(20, 'A cselekmény összefoglalójának legalább 20 karakter hosszúnak kell lennie.'),
+    characterProfiles: z.string().min(20, 'A karakterprofiloknak legalább 20 karakter hosszúnak kell lenniük.'),
 });
 
 const feedbackSchema = z.object({
-    text: z.string().min(20, 'Text to review must be at least 20 characters.'),
+    text: z.string().min(20, 'Az ellenőrizendő szövegnek legalább 20 karakter hosszúnak kell lennie.'),
 });
 
 // Specific Form Components
@@ -140,12 +140,12 @@ export function StoryIdeaForm({ action }: { action: any }) {
         action={action}
         schema={storySchema}
         fields={[
-            { name: 'genre', label: 'Genre', placeholder: 'e.g., Sci-Fi, Fantasy, Mystery', type: 'input' },
-            { name: 'keywords', label: 'Keywords', placeholder: 'e.g., ancient artifact, space opera, reluctant hero', type: 'input' },
+            { name: 'genre', label: 'Műfaj', placeholder: 'pl. Sci-Fi, Fantasy, Krimi', type: 'input' },
+            { name: 'keywords', label: 'Kulcsszavak', placeholder: 'pl. ősi ereklye, űr-opera, vonakodó hős', type: 'input' },
         ]}
-        title="AI Story Idea Generator"
-        description="Get unique story ideas based on your genre and keywords."
-        buttonText="Generate Idea"
+        title="AI Történetötlet-generátor"
+        description="Kapj egyedi történetötleteket a műfajod és kulcsszavaid alapján."
+        buttonText="Ötlet generálása"
     />;
 }
 
@@ -154,12 +154,12 @@ export function CharacterIdeaForm({ action }: { action: any }) {
         action={action}
         schema={storySchema} // Same schema as story ideas
         fields={[
-            { name: 'genre', label: 'Genre', placeholder: 'e.g., High Fantasy, Cyberpunk', type: 'input' },
-            { name: 'keywords', label: 'Character Keywords', placeholder: 'e.g., grumpy detective, cheerful android', type: 'input' },
+            { name: 'genre', label: 'Műfaj', placeholder: 'pl. High Fantasy, Cyberpunk', type: 'input' },
+            { name: 'keywords', label: 'Karakter Kulcsszavak', placeholder: 'pl. mogorva nyomozó, vidám android', type: 'input' },
         ]}
-        title="AI Character Idea Generator"
-        description="Create detailed characters with unique traits and backstories."
-        buttonText="Generate Character"
+        title="AI Karakterötlet-generátor"
+        description="Hozzon létre részletes karaktereket egyedi tulajdonságokkal és háttértörténettel."
+        buttonText="Karakter generálása"
     />;
 }
 
@@ -168,12 +168,12 @@ export function SceneWriterForm({ action }: { action: any }) {
         action={action}
         schema={sceneSchema}
         fields={[
-            { name: 'worldBuilding', label: 'World-Building Details', placeholder: 'Describe your world, magic systems, technology, etc.', type: 'textarea' },
-            { name: 'sceneDescription', label: 'Scene Description', placeholder: 'What happens in this scene? Who is there? What is the goal?', type: 'textarea' },
+            { name: 'worldBuilding', label: 'Világépítés Részletei', placeholder: 'Írd le a világodat, mágiarendszereket, technológiát stb.', type: 'textarea' },
+            { name: 'sceneDescription', label: 'Jelenet Leírása', placeholder: 'Mi történik ebben a jelenetben? Ki van ott? Mi a cél?', type: 'textarea' },
         ]}
-        title="AI-Assisted Scene Writer"
-        description="Generate new scenes or chapters based on your world and description."
-        buttonText="Write Scene"
+        title="AI-asszisztált Jelenetíró"
+        description="Generálj új jeleneteket vagy fejezeteket a világod és a leírásod alapján."
+        buttonText="Jelenet megírása"
     />;
 }
 
@@ -182,13 +182,13 @@ export function NovelWriterForm({ action }: { action: any }) {
         action={action}
         schema={novelSchema}
         fields={[
-            { name: 'genre', label: 'Genre', placeholder: 'e.g., Dystopian, Romance, Thriller', type: 'input' },
-            { name: 'plotSummary', label: 'Plot Summary', placeholder: 'Provide a detailed summary of your novel\'s plot.', type: 'textarea' },
-            { name: 'characterProfiles', label: 'Character Profiles', placeholder: 'Describe your main characters, their motivations, and arcs.', type: 'textarea' },
+            { name: 'genre', label: 'Műfaj', placeholder: 'pl. Disztópia, Romantikus, Thriller', type: 'input' },
+            { name: 'plotSummary', label: 'Cselekmény Összefoglaló', placeholder: 'Adj meg egy részletes összefoglalót a regényed cselekményéről.', type: 'textarea' },
+            { name: 'characterProfiles', label: 'Karakterprofilok', placeholder: 'Írd le a főszereplőidet, motivációikat és fejlődésüket.', type: 'textarea' },
         ]}
-        title="AI Novel Writer"
-        description="Generate the first chapter of your novel."
-        buttonText="Write First Chapter"
+        title="AI Regényíró"
+        description="Generáld a regényed első fejezetét."
+        buttonText="Első fejezet megírása"
     />;
 }
 
@@ -197,10 +197,10 @@ export function FeedbackForm({ action }: { action: any }) {
         action={action}
         schema={feedbackSchema}
         fields={[
-            { name: 'text', label: 'Your Writing', placeholder: 'Paste the text you want feedback on here.', type: 'textarea' },
+            { name: 'text', label: 'Írásod', placeholder: 'Illeszd be ide a szöveget, amiről visszajelzést szeretnél kapni.', type: 'textarea' },
         ]}
-        title="AI Feedback on Text"
-        description="Get AI-driven feedback on writing style, pacing, and overall quality."
-        buttonText="Get Feedback"
+        title="AI Visszajelzés Szövegre"
+        description="Kapj AI-alapú visszajelzést az írásstílusról, tempóról és általános minőségről."
+        buttonText="Visszajelzés kérése"
     />;
 }

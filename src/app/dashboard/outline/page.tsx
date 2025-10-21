@@ -11,16 +11,16 @@ import type { Chapter, Scene } from '@/lib/types';
 const initialChapters: Chapter[] = [
   {
     id: 'ch1',
-    title: 'Chapter 1: The Discovery',
+    title: '1. Fejezet: A felfedezés',
     scenes: [
-      { id: 's1', title: 'A strange light in the old observatory' },
-      { id: 's2', title: 'Translating the alien message' },
+      { id: 's1', title: 'Egy furcsa fény a régi obszervatóriumban' },
+      { id: 's2', title: 'Az idegen üzenet megfejtése' },
     ],
   },
   {
     id: 'ch2',
-    title: 'Chapter 2: The Council of Worlds',
-    scenes: [{ id: 's3', title: 'First contact with the Galactic Federation' }],
+    title: '2. Fejezet: A Világok Tanácsa',
+    scenes: [{ id: 's3', title: 'Első kapcsolat a Galaktikus Föderációval' }],
   },
 ];
 
@@ -40,7 +40,7 @@ export default function OutlinePage() {
   };
 
   const addScene = (chapterId: string) => {
-    const sceneTitle = prompt('Enter new scene title:');
+    const sceneTitle = prompt('Adja meg az új jelenet címét:');
     if (sceneTitle && sceneTitle.trim() !== '') {
       const newScene: Scene = { id: `s${Date.now()}`, title: sceneTitle };
       setChapters(
@@ -68,9 +68,9 @@ export default function OutlinePage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-headline text-3xl md:text-4xl font-bold">Outline Tool</h1>
+        <h1 className="font-headline text-3xl md:text-4xl font-bold">Vázlatkészítő Eszköz</h1>
         <p className="text-muted-foreground mt-2 text-lg">
-          Organize your story's structure. Drag and drop to reorder.
+          Rendszerezd a történeted szerkezetét. Húzd és ejtsd az átrendezéshez.
         </p>
       </div>
 
@@ -84,7 +84,7 @@ export default function OutlinePage() {
                 <Trash2 className="h-4 w-4 text-destructive"/>
               </Button>
               <Button variant="outline" size="sm" onClick={() => addScene(chapter.id)}>
-                <Plus className="mr-2 h-4 w-4" /> Add Scene
+                <Plus className="mr-2 h-4 w-4" /> Jelenet hozzáadása
               </Button>
             </CardHeader>
             <CardContent>
@@ -100,7 +100,7 @@ export default function OutlinePage() {
                     </div>
                   ))
                 ) : (
-                  <p className="text-muted-foreground italic ml-4">No scenes yet.</p>
+                  <p className="text-muted-foreground italic ml-4">Még nincsenek jelenetek.</p>
                 )}
               </div>
             </CardContent>
@@ -110,13 +110,13 @@ export default function OutlinePage() {
 
       <div className="flex gap-2">
         <Input
-          placeholder="New chapter title..."
+          placeholder="Új fejezet címe..."
           value={newChapterTitle}
           onChange={(e) => setNewChapterTitle(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addChapter()}
         />
         <Button onClick={addChapter}>
-          <Plus className="mr-2 h-4 w-4" /> Add Chapter
+          <Plus className="mr-2 h-4 w-4" /> Fejezet hozzáadása
         </Button>
       </div>
     </div>

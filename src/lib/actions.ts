@@ -15,8 +15,8 @@ type FormState = {
 };
 
 const storySchema = z.object({
-  genre: z.string().min(1, 'Genre is required.'),
-  keywords: z.string().min(1, 'Keywords are required.'),
+  genre: z.string().min(1, 'A műfaj megadása kötelező.'),
+  keywords: z.string().min(1, 'A kulcsszavak megadása kötelező.'),
 });
 
 export async function generateStoryIdeaAction(
@@ -30,7 +30,7 @@ export async function generateStoryIdeaAction(
 
   if (!validatedFields.success) {
     return {
-      error: 'Invalid form data.',
+      error: 'Érvénytelen űrlapadatok.',
       fieldErrors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -39,13 +39,13 @@ export async function generateStoryIdeaAction(
     const { storyIdea } = await suggestStoryIdeas(validatedFields.data);
     return { result: storyIdea };
   } catch (e) {
-    return { error: 'Failed to generate story idea. Please try again.' };
+    return { error: 'Nem sikerült történetötletet generálni. Kérlek, próbáld újra.' };
   }
 }
 
 const characterSchema = z.object({
-  genre: z.string().min(1, 'Genre is required.'),
-  keywords: z.string().min(1, 'Keywords are required.'),
+  genre: z.string().min(1, 'A műfaj megadása kötelező.'),
+  keywords: z.string().min(1, 'A kulcsszavak megadása kötelező.'),
 });
 
 export async function generateCharacterIdeaAction(
@@ -59,7 +59,7 @@ export async function generateCharacterIdeaAction(
   
     if (!validatedFields.success) {
       return {
-        error: 'Invalid form data.',
+        error: 'Érvénytelen űrlapadatok.',
         fieldErrors: validatedFields.error.flatten().fieldErrors,
       };
     }
@@ -68,14 +68,14 @@ export async function generateCharacterIdeaAction(
       const { characterIdea } = await generateCharacterIdea(validatedFields.data);
       return { result: characterIdea };
     } catch (e) {
-      return { error: 'Failed to generate character idea. Please try again.' };
+      return { error: 'Nem sikerült karakterötletet generálni. Kérlek, próbáld újra.' };
     }
 }
 
 
 const sceneSchema = z.object({
-    worldBuilding: z.string().min(1, 'World-building details are required.'),
-    sceneDescription: z.string().min(1, 'Scene description is required.'),
+    worldBuilding: z.string().min(1, 'A világépítés részleteinek megadása kötelező.'),
+    sceneDescription: z.string().min(1, 'A jelenet leírásának megadása kötelező.'),
 });
 
 export async function writeSceneAction(
@@ -89,7 +89,7 @@ export async function writeSceneAction(
     
     if (!validatedFields.success) {
         return {
-            error: 'Invalid form data.',
+            error: 'Érvénytelen űrlapadatok.',
             fieldErrors: validatedFields.error.flatten().fieldErrors,
         };
     }
@@ -101,15 +101,15 @@ export async function writeSceneAction(
         });
         return { result: generatedScene };
     } catch (e) {
-        return { error: 'Failed to write scene. Please try again.' };
+        return { error: 'Nem sikerült a jelenetet megírni. Kérlek, próbáld újra.' };
     }
 }
 
 
 const novelSchema = z.object({
-    genre: z.string().min(1, 'Genre is required.'),
-    plotSummary: z.string().min(1, 'Plot summary is required.'),
-    characterProfiles: z.string().min(1, 'Character profiles are required.'),
+    genre: z.string().min(1, 'A műfaj megadása kötelező.'),
+    plotSummary: z.string().min(1, 'A cselekmény összefoglalójának megadása kötelező.'),
+    characterProfiles: z.string().min(1, 'A karakterprofilok megadása kötelező.'),
 });
 
 export async function writeNovelAction(
@@ -124,7 +124,7 @@ export async function writeNovelAction(
 
     if (!validatedFields.success) {
         return {
-            error: 'Invalid form data.',
+            error: 'Érvénytelen űrlapadatok.',
             fieldErrors: validatedFields.error.flatten().fieldErrors,
         };
     }
@@ -133,12 +133,12 @@ export async function writeNovelAction(
         const { firstChapter } = await writeFirstChapter(validatedFields.data);
         return { result: firstChapter };
     } catch (e) {
-        return { error: 'Failed to write novel chapter. Please try again.' };
+        return { error: 'Nem sikerült a regény fejezetét megírni. Kérlek, próbáld újra.' };
     }
 }
 
 const feedbackSchema = z.object({
-    text: z.string().min(1, 'Text to review is required.'),
+    text: z.string().min(1, 'Az értékelendő szöveg megadása kötelező.'),
 });
 
 export async function getFeedbackAction(
@@ -151,7 +151,7 @@ export async function getFeedbackAction(
 
     if (!validatedFields.success) {
         return {
-            error: 'Invalid form data.',
+            error: 'Érvénytelen űrlapadatok.',
             fieldErrors: validatedFields.error.flatten().fieldErrors,
         };
     }
@@ -160,6 +160,6 @@ export async function getFeedbackAction(
         const { feedback } = await getAiFeedback(validatedFields.data);
         return { result: feedback };
     } catch (e) {
-        return { error: 'Failed to get feedback. Please try again.' };
+        return { error: 'Nem sikerült visszajelzést kapni. Kérlek, próbáld újra.' };
     }
 }

@@ -27,12 +27,12 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navItems = [
-  { href: '/dashboard/story-ideas', label: 'Story Ideas', icon: Lightbulb },
-  { href: '/dashboard/character-ideas', label: 'Character Ideas', icon: Users },
-  { href: '/dashboard/scene-writer', label: 'Scene Writer', icon: FileText },
-  { href: '/dashboard/novel-writer', label: 'Novel Writer', icon: BookOpen },
-  { href: '/dashboard/outline', label: 'Outline Tool', icon: ListTree },
-  { href: '/dashboard/feedback', label: 'AI Feedback', icon: MessageSquareQuote },
+  { href: '/dashboard/story-ideas', label: 'Történetötletek', icon: Lightbulb },
+  { href: '/dashboard/character-ideas', label: 'Karakterötletek', icon: Users },
+  { href: '/dashboard/scene-writer', label: 'Jelenetíró', icon: FileText },
+  { href: '/dashboard/novel-writer', label: 'Regényíró', icon: BookOpen },
+  { href: '/dashboard/outline', label: 'Vázlatkészítő', icon: ListTree },
+  { href: '/dashboard/feedback', label: 'AI Visszajelzés', icon: MessageSquareQuote },
 ];
 
 export default function DashboardLayout({
@@ -77,7 +77,7 @@ export default function DashboardLayout({
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon">
               <PanelLeft />
-              <span className="sr-only">Toggle Menu</span>
+              <span className="sr-only">Menü megnyitása</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-72 bg-sidebar text-sidebar-foreground">

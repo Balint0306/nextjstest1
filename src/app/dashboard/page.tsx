@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardDescription,
@@ -16,43 +17,43 @@ import Link from 'next/link';
 
 const features = [
   {
-    title: 'Story Idea Generator',
-    description: "Overcome writer's block with AI-powered story prompts.",
+    title: 'Történetötlet-generátor',
+    description: "Győzd le az írói válságot AI-alapú történetjavaslatokkal.",
     href: '/dashboard/story-ideas',
     icon: Lightbulb,
     color: 'text-yellow-400',
   },
   {
-    title: 'Character Idea Generator',
-    description: 'Create detailed characters with unique traits and backstories.',
+    title: 'Karakterötlet-generátor',
+    description: 'Hozz létre részletes karaktereket egyedi vonásokkal és háttértörténettel.',
     href: '/dashboard/character-ideas',
     icon: Users,
     color: 'text-blue-400',
   },
   {
-    title: 'AI-Assisted Scene Writer',
-    description: 'Generate new scenes and chapters with AI assistance.',
+    title: 'AI-asszisztált Jelenetíró',
+    description: 'Generálj új jeleneteket és fejezeteket AI segítségével.',
     href: '/dashboard/scene-writer',
     icon: FileText,
     color: 'text-green-400',
   },
   {
-    title: 'AI Novel Writer',
-    description: 'Write the first chapter of your novel with AI guidance.',
+    title: 'AI Regényíró',
+    description: 'Írd meg regényed első fejezetét AI útmutatással.',
     href: '/dashboard/novel-writer',
     icon: BookOpen,
     color: 'text-purple-400',
   },
   {
-    title: 'Outline Tool',
-    description: "Organize your book's structure with a drag-and-drop interface.",
+    title: 'Vázlatkészítő Eszköz',
+    description: 'Szervezd meg könyved szerkezetét egy "fogd és vidd" felületen.',
     href: '/dashboard/outline',
     icon: ListTree,
     color: 'text-orange-400',
   },
   {
-    title: 'AI Feedback on Text',
-    description: 'Get AI-driven feedback on your writing style and quality.',
+    title: 'AI Visszajelzés Szövegre',
+    description: 'Kapj AI-alapú visszajelzést írásstílusodról és a minőségről.',
     href: '/dashboard/feedback',
     icon: MessageSquareQuote,
     color: 'text-red-400',
@@ -64,10 +65,10 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-headline text-3xl md:text-4xl font-bold">
-          Welcome to Kreatív Koponya
+          Üdvözöl a Kreatív Koponya
         </h1>
         <p className="text-muted-foreground mt-2 text-lg">
-          Your AI-powered partner in creative writing.
+          Az AI-alapú partnered a kreatív írásban.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

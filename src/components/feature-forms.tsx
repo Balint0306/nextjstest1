@@ -193,7 +193,7 @@ export function FeedbackForm({ action }: { action: Action }) {
 
 
 type BookGeneratorFormProps = {
-    action: (payload: FormData) => void;
+    action: (prevState: FormState, formData: FormData) => Promise<FormState>;
     pending: boolean;
     fieldErrors?: { [key: string]: string[] | undefined };
 };
@@ -217,7 +217,12 @@ export function BookGeneratorForm({ action, pending, fieldErrors }: BookGenerato
             </CardHeader>
             <CardContent>
                 <Form {...form}>
-                    <form action={action} className="space-y-6">
+                    <form
+            action={(formData: FormData) => {
+              form.handleSubmit(() => action(form.getValues() as any, formData))();
+            }}
+            className="space-y-6"
+          >
                         <FormField
                             control={form.control}
                             name="prompt"
@@ -239,7 +244,7 @@ export function BookGeneratorForm({ action, pending, fieldErrors }: BookGenerato
                                 <FormItem>
                                     <FormLabel>Oldalak száma: {numPages}</FormLabel>
                                     <FormControl>
-                                        <>
+                                        <div>
                                             <Input type="hidden" {...field} value={numPages} />
                                             <Slider
                                                 defaultValue={[20]}
@@ -248,7 +253,7 @@ export function BookGeneratorForm({ action, pending, fieldErrors }: BookGenerato
                                                 step={1}
                                                 onValueChange={(value) => setNumPages(value[0])}
                                             />
-                                        </>
+                                        </div>
                                     </FormControl>
                                     <FormMessage>{fieldErrors?.numPages?.[0]}</FormMessage>
                                 </FormItem>

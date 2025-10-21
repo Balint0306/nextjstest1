@@ -45,14 +45,13 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
 
-    const pages = book?.chapters.flatMap(chapter => {
-        const chapterTitlePage = { type: 'chapterTitle' as const, title: chapter.title };
-        const contentPages = paginateContent(chapter.content).map(pageContent => ({
-            type: 'content' as const,
+    const pages = book?.chapters.flatMap((chapter, chapterIndex) => {
+        const contentPages = paginateContent(chapter.content);
+        return contentPages.map((pageContent, pageIndex) => ({
+            isFirstPageOfChapter: pageIndex === 0,
             content: pageContent,
-            chapterTitle: chapter.title
+            chapterTitle: chapter.title,
         }));
-        return [chapterTitlePage, ...contentPages];
     }) || [];
     
     useEffect(() => {
@@ -68,8 +67,9 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
 
     useEffect(() => {
         setCount(pages.length);
-        setCurrent(1);
-    }, [pages.length]);
+        setCurrent(pages.length > 0 ? 1 : 0);
+        api?.scrollTo(0);
+    }, [pages.length, api]);
 
 
     const renderContent = () => {
@@ -103,17 +103,11 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                         {pages.map((page, index) => (
                             <CarouselItem key={index} className="h-full">
                                 <div className="p-1 h-full">
-                                    <div className="bg-muted/30 p-6 md:p-10 rounded-lg h-full overflow-y-auto font-body text-base leading-relaxed">
-                                        {page.type === 'chapterTitle' ? (
-                                            <div className="flex flex-col justify-center items-center h-full">
-                                                <h3 className="text-3xl font-bold font-headline text-center">{page.title}</h3>
-                                            </div>
-                                        ) : (
-                                            <>
-                                               <p className="text-sm text-muted-foreground mb-4">{page.chapterTitle}</p>
-                                               <p className="whitespace-pre-wrap">{page.content}</p>
-                                            </>
+                                    <div className="bg-muted/30 p-6 md:p-10 rounded-lg h-full overflow-y-auto font-body text-base leading-relaxed flex flex-col">
+                                        {page.isFirstPageOfChapter && (
+                                            <h3 className="text-2xl font-bold font-headline text-center mb-6">{page.chapterTitle}</h3>
                                         )}
+                                        <p className="whitespace-pre-wrap">{page.content}</p>
                                     </div>
                                 </div>
                             </CarouselItem>
@@ -123,7 +117,7 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                     <CarouselNext />
                 </Carousel>
                 <div className="py-2 text-center text-sm text-muted-foreground">
-                    {current} / {count} oldal
+                    {current > 0 ? `${current} / ${count} oldal` : ''}
                 </div>
             </div>
         );
@@ -136,7 +130,7 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                 <CardTitle className="font-headline">Eredmény</CardTitle>
                 <CardDescription>A generált könyv itt jelenik meg. Lapozhatsz az oldalak között.</CardDescription>
             </CardHeader>
-            <CardContent className="flex-1">
+            <CardContent className="flex-1 flex items-center justify-center">
                 {renderContent()}
             </CardContent>
         </Card>

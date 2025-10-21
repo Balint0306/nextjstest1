@@ -5,8 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 import { useEffect, useState } from 'react';
 import type { GenerateBookOutput } from '@/ai/schemas';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Copy } from 'lucide-react';
 import { Button } from './ui/button';
+import { useToast } from '@/hooks/use-toast';
+
 
 interface BookViewerProps {
     book?: GenerateBookOutput;
@@ -45,6 +47,7 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
+    const { toast } = useToast();
 
     const pages = book?.chapters.flatMap((chapter) => {
         const contentPages = paginateContent(chapter.content);
@@ -71,6 +74,28 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
         setCurrent(pages.length > 0 ? 1 : 0);
         api?.scrollTo(0);
     }, [pages.length, api]);
+
+    const handleCopy = () => {
+        if (!book) return;
+    
+        const fullText = book.chapters
+          .map(chapter => `${chapter.title}\n\n${chapter.content}`)
+          .join('\n\n\n');
+    
+        navigator.clipboard.writeText(fullText).then(() => {
+          toast({
+            title: 'Sikeres másolás',
+            description: 'A teljes könyv a vágólapra került.',
+          });
+        }).catch(err => {
+          console.error('Failed to copy text: ', err);
+          toast({
+            title: 'Hiba történt',
+            description: 'Nem sikerült a vágólapra másolni a szöveget.',
+            variant: 'destructive',
+          });
+        });
+    };
 
 
     const renderContent = () => {
@@ -101,8 +126,7 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
             <h2 className="text-2xl font-bold font-headline text-center mb-4">
               {book.title}
             </h2>
-            <div className="flex-1 flex flex-col w-full">
-              <Carousel setApi={setApi} className="flex-1 flex flex-col w-full">
+            <Carousel setApi={setApi} className="flex-1 flex flex-col w-full">
                 <CarouselContent className="flex-1">
                   {pages.map((page, index) => (
                     <CarouselItem key={index} className="h-full">
@@ -131,7 +155,6 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                     <CarouselNext className="static -translate-x-0 -translate-y-0" />
                   </div>
               </Carousel>
-            </div>
           </div>
         );
     };
@@ -139,9 +162,16 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
 
     return (
         <Card className="sticky top-20 flex flex-col min-h-[80vh]">
-            <CardHeader>
+            <CardHeader className="flex-row items-center justify-between">
+              <div>
                 <CardTitle className="font-headline">Eredmény</CardTitle>
                 <CardDescription>A generált könyv itt jelenik meg. Lapozhatsz az oldalak között.</CardDescription>
+              </div>
+              {book && (
+                <Button variant="outline" size="icon" onClick={handleCopy} aria-label="Teljes könyv másolása">
+                  <Copy className="h-4 w-4" />
+                </Button>
+              )}
             </CardHeader>
             <CardContent className="flex-1 flex items-center justify-center p-4 md:p-6">
                 {renderContent()}

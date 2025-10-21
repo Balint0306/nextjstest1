@@ -20,9 +20,9 @@ const prompt = ai.definePrompt({
   name: 'generateBookPrompt',
   input: {schema: GenerateBookInputSchema},
   output: {schema: GenerateBookOutputSchema},
-  prompt: `Te egy mesterséges intelligencia író vagy, aki komplett könyveket képes létrehozni egyetlen részletes prompt alapján. A felhasználó megad egy ötletet, amely tartalmazza a műfajt, a cselekmény fő pontjait, a karakter archetípusokat és a kívánt hangulatot.
+  prompt: `Te egy mesterséges intelligencia író vagy, aki komplett, körülbelül 20 oldalas könyveket képes létrehozni egyetlen részletes prompt alapján. A felhasználó megad egy ötletet, amely tartalmazza a műfajt, a cselekmény fő pontjait, a karakter archetípusokat és a kívánt hangulatot.
 
-A feladatod, hogy ez alapján generálj egy teljes könyvet, címmel és fejezetekre bontott tartalommal. Minden fejezetnek legyen címe és kidolgozott tartalma. Törekedj a koherens történetvezetésre, a karakterek fejlődésére és a lebilincselő stílusra. A válaszodat magyarul add meg.
+A feladatod, hogy ez alapján generálj egy teljes, nagyjából 20 oldal terjedelmű könyvet, címmel és legalább 5-10 fejezetre bontott tartalommal. Minden fejezetnek legyen címe és részletesen kidolgozott, hosszú tartalma. Törekedj a koherens történetvezetésre, a karakterek fejlődésére és a lebilincselő, olvasmányos stílusra. A válaszodat magyarul add meg.
 
 Felhasználói Prompt:
 {{{prompt}}}

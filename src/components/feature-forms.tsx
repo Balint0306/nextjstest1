@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useEffect, useState } from 'react';
+import { useActionState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,8 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-import { storySchema, sceneSchema, novelSchema, feedbackSchema, characterSchema, bookGeneratorSchema } from '@/ai/schemas';
-import type { GenerateBookOutput } from '@/ai/schemas';
+import { storySchema, sceneSchema, novelSchema, feedbackSchema, characterSchema, bookGeneratorSchema, type GenerateBookOutput } from '@/ai/schemas';
 import { Slider } from '@/components/ui/slider';
 
 type FormState = {
@@ -229,7 +229,7 @@ export function BookGeneratorForm({ action, pending, fieldErrors }: BookGenerato
                                 <FormItem>
                                     <FormLabel>Könyv Ötlet</FormLabel>
                                     <FormControl>
-                                        <Textarea placeholder="Írj le mindent, amit a könyvedről elképzelsz. Műfaj, cselekmény, főbb karakterek, hangulat, stílus stb." {...field} rows={12} />
+                                        <Textarea placeholder="Írj le mindent, amit a könyvedről elképzelsz. Műfaj, cselekmény, főbb karakterek, hangulat, stílus stb." {...field} rows={12} className="bg-background/50" />
                                     </FormControl>
                                     <FormMessage>{fieldErrors?.prompt?.[0]}</FormMessage>
                                 </FormItem>

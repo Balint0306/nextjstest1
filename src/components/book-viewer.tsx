@@ -45,7 +45,7 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
     const [current, setCurrent] = useState(0);
     const [count, setCount] = useState(0);
 
-    const pages = book?.chapters.flatMap((chapter, chapterIndex) => {
+    const pages = book?.chapters.flatMap((chapter) => {
         const contentPages = paginateContent(chapter.content);
         return contentPages.map((pageContent, pageIndex) => ({
             isFirstPageOfChapter: pageIndex === 0,
@@ -113,8 +113,8 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                    <CarouselPrevious />
-                    <CarouselNext />
+                    <CarouselPrevious className="left-0" />
+                    <CarouselNext className="right-0" />
                 </Carousel>
                 <div className="py-2 text-center text-sm text-muted-foreground">
                     {current > 0 ? `${current} / ${count} oldal` : ''}

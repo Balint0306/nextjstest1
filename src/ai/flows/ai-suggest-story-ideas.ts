@@ -19,12 +19,12 @@ const prompt = ai.definePrompt({
   name: 'suggestStoryIdeasPrompt',
   input: {schema: SuggestStoryIdeasInputSchema},
   output: {schema: SuggestStoryIdeasOutputSchema},
-  prompt: `You are a creative story idea generator. Generate a story idea based on the provided genre and keywords.
+  prompt: `Kreatív történetötlet-generátor vagy. Hozz létre egy történetötletet a megadott műfaj és kulcsszavak alapján. A válaszodat magyarul add meg.
 
-Genre: {{{genre}}}
-Keywords: {{{keywords}}}
+Műfaj: {{{genre}}}
+Kulcsszavak: {{{keywords}}}
 
-Story Idea:`,
+Történetötlet:`,
 });
 
 const suggestStoryIdeasFlow = ai.defineFlow(

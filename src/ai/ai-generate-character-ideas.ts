@@ -12,19 +12,19 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateCharacterIdeasInputSchema = z.object({
-  genre: z.string().describe('The genre of the story.'),
-  numCharacters: z.number().describe('The number of character ideas to generate.'),
+  genre: z.string().describe('A történet műfaja.'),
+  numCharacters: z.number().describe('A generálandó karakterötletek száma.'),
 });
 export type GenerateCharacterIdeasInput = z.infer<typeof GenerateCharacterIdeasInputSchema>;
 
 const GenerateCharacterIdeasOutputSchema = z.object({
   characters: z.array(
     z.object({
-      name: z.string().describe('The name of the character.'),
-      traits: z.string().describe('A description of the character traits.'),
-      backstory: z.string().describe('A description of the character backstory.'),
+      name: z.string().describe('A karakter neve.'),
+      traits: z.string().describe('A karakter tulajdonságainak leírása.'),
+      backstory: z.string().describe('A karakter háttértörténetének leírása.'),
     })
-  ).describe('An array of character ideas.'),
+  ).describe('Karakterötletek tömbje.'),
 });
 export type GenerateCharacterIdeasOutput = z.infer<typeof GenerateCharacterIdeasOutputSchema>;
 
@@ -36,13 +36,13 @@ const generateCharacterIdeasPrompt = ai.definePrompt({
   name: 'generateCharacterIdeasPrompt',
   input: {schema: GenerateCharacterIdeasInputSchema},
   output: {schema: GenerateCharacterIdeasOutputSchema},
-  prompt: `You are a creative writing assistant who specializes in creating characters for stories.
+  prompt: `Kreatív íróasszisztens vagy, aki karakterek létrehozására specializálódott történetekhez.
 
-  Generate {{numCharacters}} character ideas for a story in the {{genre}} genre.  For each character, include their name, a description of their traits, and a description of their backstory.
+  Generálj {{numCharacters}} karakterötletet egy {{genre}} műfajú történethez. Minden karakternél add meg a nevüket, a tulajdonságaik leírását és a háttértörténetüket.
 
-  Ensure each character is unique and well-developed.
+  Győződj meg róla, hogy minden karakter egyedi és jól kidolgozott.
 
-  Return the results in the following JSON format:
+  Az eredményeket a következő JSON formátumban add vissza, magyarul:
   {{outputFormat schema=GenerateCharacterIdeasOutputSchema}}
   `,
 });

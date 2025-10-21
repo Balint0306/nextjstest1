@@ -18,12 +18,12 @@ const prompt = ai.definePrompt({
   name: 'generateCharacterIdeaPrompt',
   input: { schema: GenerateCharacterIdeaInputSchema },
   output: { schema: GenerateCharacterIdeaOutputSchema },
-  prompt: `You are a creative character generator for writers. Create a detailed character profile based on the provided genre and keywords. Include a name, physical description, personality traits, and a compelling backstory.
+  prompt: `Kreatív karaktergenerátor vagy írók számára. Hozz létre egy részletes karakterprofilt a megadott műfaj és kulcsszavak alapján. Tartalmazzon nevet, fizikai leírást, személyiségjegyeket és egy lebilincselő háttértörténetet. A válaszodat magyarul add meg.
 
-Genre: {{{genre}}}
-Keywords: {{{keywords}}}
+Műfaj: {{{genre}}}
+Kulcsszavak: {{{keywords}}}
 
-Character Profile:`,
+Karakterprofil:`,
 });
 
 const generateCharacterIdeaFlow = ai.defineFlow(

@@ -19,17 +19,17 @@ const prompt = ai.definePrompt({
   name: 'writeFirstChapterPrompt',
   input: { schema: WriteFirstChapterInputSchema },
   output: { schema: WriteFirstChapterOutputSchema },
-  prompt: `You are an expert novelist. Write a compelling and well-formulated first chapter for a new novel based on the provided details. Ensure the chapter establishes the world, introduces key characters, and sets up the initial conflict or inciting incident.
+  prompt: `Szakértő regényíró vagy. Írj egy lebilincselő és jól felépített első fejezetet egy új regényhez a megadott részletek alapján. Biztosítsd, hogy a fejezet megalapozza a világot, bemutassa a kulcsszereplőket, és felvezesse a kezdeti konfliktust vagy a cselekményt beindító eseményt. A válaszodat magyarul add meg.
 
-Genre: {{{genre}}}
+Műfaj: {{{genre}}}
 
-Plot Summary:
+Cselekmény összefoglaló:
 {{{plotSummary}}}
 
-Character Profiles:
+Karakterprofilok:
 {{{characterProfiles}}}
 
-First Chapter:`,
+Első fejezet:`,
 });
 
 const writeFirstChapterFlow = ai.defineFlow(

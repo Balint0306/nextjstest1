@@ -20,13 +20,13 @@ const prompt = ai.definePrompt({
   name: 'aiAssistedSceneWritingPrompt',
   input: {schema: AIAssistedSceneWritingInputSchema},
   output: {schema: AIAssistedSceneWritingOutputSchema},
-  prompt: `You are a creative writing assistant. Generate a new scene or chapter based on the provided description, ensuring it aligns with the existing world-building details.
+  prompt: `Kreatív íróasszisztens vagy. Hozz létre egy új jelenetet vagy fejezetet a megadott leírás alapján, ügyelve arra, hogy az illeszkedjen a meglévő világépítési részletekhez. A válaszodat magyarul add meg.
 
-World-Building Details: {{{worldBuildingDetails}}}
+Világépítési Részletek: {{{worldBuildingDetails}}}
 
-Scene Description: {{{sceneDescription}}}
+Jelenet Leírása: {{{sceneDescription}}}
 
-Generated Scene:`,
+Generált Jelenet:`,
 });
 
 const aiAssistedSceneWritingFlow = ai.defineFlow(

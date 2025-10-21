@@ -18,7 +18,7 @@ const prompt = ai.definePrompt({
   name: 'aiFeedbackOnTextPrompt',
   input: {schema: AiFeedbackOnTextInputSchema},
   output: {schema: AiFeedbackOnTextOutputSchema},
-  prompt: `You are an AI writing assistant that provides feedback on writing style, pacing, and overall quality of the text provided. Please provide constructive feedback to improve the text.\n\nText: {{{text}}}`,
+  prompt: `Mesterséges intelligencia alapú íróasszisztens vagy, aki visszajelzést ad a megadott szöveg írásstílusáról, tempójáról és általános minőségéről. Kérlek, adj konstruktív visszajelzést a szöveg javítása érdekében. A válaszodat magyarul add meg.\n\nSzöveg: {{{text}}}`,
 });
 
 const aiFeedbackOnTextFlow = ai.defineFlow(

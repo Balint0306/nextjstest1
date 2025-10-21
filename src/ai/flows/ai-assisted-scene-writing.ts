@@ -1,28 +1,14 @@
+
 'use server';
 
 /**
  * @fileOverview AI-assisted scene writing flow.
  *
  * - aiAssistedSceneWriting - A function that generates new scenes or chapters using AI, incorporating existing world-building details.
- * - AIAssistedSceneWritingInput - The input type for the aiAssistedSceneWriting function.
- * - AIAssistedSceneWritingOutput - The return type for the aiAssistedSceneWriting function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const AIAssistedSceneWritingInputSchema = z.object({
-  worldBuildingDetails: z
-    .string()
-    .describe('Existing world-building details to maintain coherence.'),
-  sceneDescription: z.string().describe('Description of the scene to generate.'),
-});
-export type AIAssistedSceneWritingInput = z.infer<typeof AIAssistedSceneWritingInputSchema>;
-
-const AIAssistedSceneWritingOutputSchema = z.object({
-  generatedScene: z.string().describe('The generated scene or chapter text.'),
-});
-export type AIAssistedSceneWritingOutput = z.infer<typeof AIAssistedSceneWritingOutputSchema>;
+import { AIAssistedSceneWritingInputSchema, AIAssistedSceneWritingOutputSchema, type AIAssistedSceneWritingInput, type AIAssistedSceneWritingOutput } from '@/ai/schemas';
 
 export async function aiAssistedSceneWriting(
   input: AIAssistedSceneWritingInput
@@ -40,7 +26,7 @@ World-Building Details: {{{worldBuildingDetails}}}
 
 Scene Description: {{{sceneDescription}}}
 
-Generated Scene:`, //Crucially, the prompt MUST be formatted using Handlebars syntax. Do not use Jinja, Django templates, or any other templating language.
+Generated Scene:`,
 });
 
 const aiAssistedSceneWritingFlow = ai.defineFlow(

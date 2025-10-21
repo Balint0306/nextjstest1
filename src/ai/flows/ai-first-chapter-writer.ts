@@ -5,24 +5,11 @@
  * @fileOverview AI-powered first chapter writer for a novel.
  *
  * - writeFirstChapter - A function that generates the first chapter of a novel.
- * - WriteFirstChapterInput - The input type for the writeFirstChapter function.
- * - WriteFirstChapterOutput - The return type for the writeFirstChapter function.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { WriteFirstChapterInputSchema, WriteFirstChapterOutputSchema, type WriteFirstChapterInput, type WriteFirstChapterOutput } from '@/ai/schemas';
 
-export const WriteFirstChapterInputSchema = z.object({
-  genre: z.string().describe('The genre of the novel.'),
-  plotSummary: z.string().describe('A summary of the novel\'s plot.'),
-  characterProfiles: z.string().describe('Profiles of the main characters.'),
-});
-export type WriteFirstChapterInput = z.infer<typeof WriteFirstChapterInputSchema>;
-
-export const WriteFirstChapterOutputSchema = z.object({
-  firstChapter: z.string().describe('The generated first chapter of the novel.'),
-});
-export type WriteFirstChapterOutput = z.infer<typeof WriteFirstChapterOutputSchema>;
 
 export async function writeFirstChapter(input: WriteFirstChapterInput): Promise<WriteFirstChapterOutput> {
   return writeFirstChapterFlow(input);

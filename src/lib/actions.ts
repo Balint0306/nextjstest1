@@ -7,17 +7,13 @@ import { generateCharacterIdea } from '@/ai/flows/ai-character-idea-generator';
 import { aiAssistedSceneWriting } from '@/ai/flows/ai-assisted-scene-writing';
 import { writeFirstChapter } from '@/ai/flows/ai-first-chapter-writer';
 import { getAiFeedback } from '@/ai/flows/ai-feedback-on-text';
+import { storySchema, characterSchema, sceneSchema, novelSchema, feedbackSchema } from '@/ai/schemas';
 
 type FormState = {
   result?: string;
   error?: string;
   fieldErrors?: { [key: string]: string[] | undefined };
 };
-
-const storySchema = z.object({
-  genre: z.string().min(1, 'A műfaj megadása kötelező.'),
-  keywords: z.string().min(1, 'A kulcsszavak megadása kötelező.'),
-});
 
 export async function generateStoryIdeaAction(
   prevState: FormState,
@@ -43,11 +39,6 @@ export async function generateStoryIdeaAction(
   }
 }
 
-const characterSchema = z.object({
-  genre: z.string().min(1, 'A műfaj megadása kötelező.'),
-  keywords: z.string().min(1, 'A kulcsszavak megadása kötelező.'),
-});
-
 export async function generateCharacterIdeaAction(
     prevState: FormState,
     formData: FormData
@@ -72,18 +63,12 @@ export async function generateCharacterIdeaAction(
     }
 }
 
-
-const sceneSchema = z.object({
-    worldBuilding: z.string().min(1, 'A világépítés részleteinek megadása kötelező.'),
-    sceneDescription: z.string().min(1, 'A jelenet leírásának megadása kötelező.'),
-});
-
 export async function writeSceneAction(
     prevState: FormState,
     formData: FormData
 ): Promise<FormState> {
     const validatedFields = sceneSchema.safeParse({
-        worldBuilding: formData.get('worldBuilding'),
+        worldBuildingDetails: formData.get('worldBuilding'),
         sceneDescription: formData.get('sceneDescription'),
     });
     
@@ -95,22 +80,13 @@ export async function writeSceneAction(
     }
     
     try {
-        const { generatedScene } = await aiAssistedSceneWriting({
-            worldBuildingDetails: validatedFields.data.worldBuilding,
-            sceneDescription: validatedFields.data.sceneDescription,
-        });
+        const { generatedScene } = await aiAssistedSceneWriting(validatedFields.data);
         return { result: generatedScene };
     } catch (e) {
         return { error: 'Nem sikerült a jelenetet megírni. Kérlek, próbáld újra.' };
     }
 }
 
-
-const novelSchema = z.object({
-    genre: z.string().min(1, 'A műfaj megadása kötelező.'),
-    plotSummary: z.string().min(1, 'A cselekmény összefoglalójának megadása kötelező.'),
-    characterProfiles: z.string().min(1, 'A karakterprofilok megadása kötelező.'),
-});
 
 export async function writeNovelAction(
     prevState: FormState,
@@ -136,10 +112,6 @@ export async function writeNovelAction(
         return { error: 'Nem sikerült a regény fejezetét megírni. Kérlek, próbáld újra.' };
     }
 }
-
-const feedbackSchema = z.object({
-    text: z.string().min(1, 'Az értékelendő szöveg megadása kötelező.'),
-});
 
 export async function getFeedbackAction(
     prevState: FormState,

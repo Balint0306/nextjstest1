@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { storySchema, sceneSchema, novelSchema, feedbackSchema, characterSchema } from '@/ai/schemas';
 
 type FormState = {
     result?: string;
@@ -113,27 +114,6 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
     );
 }
 
-// Schemas
-const storySchema = z.object({
-  genre: z.string().min(3, 'A műfajnak legalább 3 karakter hosszúnak kell lennie.'),
-  keywords: z.string().min(3, 'A kulcsszavaknak legalább 3 karakter hosszúnak kell lenniük.'),
-});
-
-const sceneSchema = z.object({
-  worldBuilding: z.string().min(10, 'A világépítés részleteinek legalább 10 karakter hosszúnak kell lenniük.'),
-  sceneDescription: z.string().min(10, 'A jelenet leírásának legalább 10 karakter hosszúnak kell lennie.'),
-});
-
-const novelSchema = z.object({
-    genre: z.string().min(3, 'A műfajnak legalább 3 karakter hosszúnak kell lennie.'),
-    plotSummary: z.string().min(20, 'A cselekmény összefoglalójának legalább 20 karakter hosszúnak kell lennie.'),
-    characterProfiles: z.string().min(20, 'A karakterprofiloknak legalább 20 karakter hosszúnak kell lenniük.'),
-});
-
-const feedbackSchema = z.object({
-    text: z.string().min(20, 'Az ellenőrizendő szövegnek legalább 20 karakter hosszúnak kell lennie.'),
-});
-
 // Specific Form Components
 export function StoryIdeaForm({ action }: { action: any }) {
     return <GenericForm
@@ -152,7 +132,7 @@ export function StoryIdeaForm({ action }: { action: any }) {
 export function CharacterIdeaForm({ action }: { action: any }) {
     return <GenericForm
         action={action}
-        schema={storySchema} // Same schema as story ideas
+        schema={characterSchema} 
         fields={[
             { name: 'genre', label: 'Műfaj', placeholder: 'pl. High Fantasy, Cyberpunk', type: 'input' },
             { name: 'keywords', label: 'Karakter Kulcsszavak', placeholder: 'pl. mogorva nyomozó, vidám android', type: 'input' },

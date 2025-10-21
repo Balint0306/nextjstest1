@@ -8,10 +8,11 @@ import { aiAssistedSceneWriting } from '@/ai/flows/ai-assisted-scene-writing';
 import { writeFirstChapter } from '@/ai/flows/ai-first-chapter-writer';
 import { getAiFeedback } from '@/ai/flows/ai-feedback-on-text';
 import { generateBook } from '@/ai/flows/ai-book-generator';
-import { storySchema, characterSchema, sceneSchema, novelSchema, feedbackSchema, bookGeneratorSchema } from '@/ai/schemas';
+import { storySchema, characterSchema, sceneSchema, novelSchema, feedbackSchema, bookGeneratorSchema, type GenerateBookOutput } from '@/ai/schemas';
 
-type FormState = {
+export type FormState = {
   result?: string;
+  book?: GenerateBookOutput;
   error?: string;
   fieldErrors?: { [key: string]: string[] | undefined };
 };
@@ -148,6 +149,7 @@ export async function generateBookAction(
 ): Promise<FormState> {
     const validatedFields = bookGeneratorSchema.safeParse({
         prompt: formData.get('prompt'),
+        numPages: formData.get('numPages'),
     });
 
     if (!validatedFields.success) {
@@ -159,11 +161,10 @@ export async function generateBookAction(
 
     try {
         const book = await generateBook(validatedFields.data);
-        const formattedResult = `Cím: ${book.title}\n\n` + 
-            book.chapters.map(ch => `Fejezet: ${ch.title}\n\n${ch.content}`).join('\n\n---\n\n');
-        return { result: formattedResult };
+        return { book };
     } catch (e) {
         console.error(e);
-        return { error: 'Nem sikerült a könyvet legenerálni. Kérlek, próbáld újra.' };
+        const errorMessage = e instanceof Error ? e.message : 'Ismeretlen hiba történt.';
+        return { error: `Nem sikerült a könyvet legenerálni. Hiba: ${errorMessage}` };
     }
 }

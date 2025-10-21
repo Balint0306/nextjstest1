@@ -6,7 +6,7 @@ import { useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -16,9 +16,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { storySchema, sceneSchema, novelSchema, feedbackSchema, characterSchema, bookGeneratorSchema } from '@/ai/schemas';
+import type { GenerateBookOutput } from '@/ai/schemas';
+import { Slider } from '@/components/ui/slider';
 
 type FormState = {
     result?: string;
+    book?: GenerateBookOutput;
     error?: string;
     fieldErrors?: { [key: string]: string[] | undefined };
 };
@@ -188,15 +191,76 @@ export function FeedbackForm({ action }: { action: Action }) {
     />;
 }
 
-export function BookGeneratorForm({ action }: { action: Action }) {
-    return <GenericForm
-        action={action}
-        schema={bookGeneratorSchema}
-        fields={[
-            { name: 'prompt', label: 'Könyv Ötlet', placeholder: 'Írj le mindent, amit a könyvedről elképzelsz. Műfaj, cselekmény, főbb karakterek, hangulat, stílus stb.', type: 'textarea' },
-        ]}
-        title="AI Könyvgenerátor"
-        description="Generálj egy teljes könyvet egyetlen részletes leírás alapján. Az AI létrehozza a címet és a fejezeteket."
-        buttonText="Könyv generálása"
-    />;
+
+type BookGeneratorFormProps = {
+    action: (payload: FormData) => void;
+    pending: boolean;
+    fieldErrors?: { [key: string]: string[] | undefined };
+};
+
+export function BookGeneratorForm({ action, pending, fieldErrors }: BookGeneratorFormProps) {
+    const [numPages, setNumPages] = useState(20);
+
+    const form = useForm({
+        resolver: zodResolver(bookGeneratorSchema),
+        defaultValues: {
+            prompt: '',
+            numPages: 20,
+        },
+    });
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">AI Könyvgenerátor</CardTitle>
+                <CardDescription>Generálj egy teljes könyvet egyetlen részletes leírás alapján. Az AI létrehozza a címet és a fejezeteket.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Form {...form}>
+                    <form action={action} className="space-y-6">
+                        <FormField
+                            control={form.control}
+                            name="prompt"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Könyv Ötlet</FormLabel>
+                                    <FormControl>
+                                        <Textarea placeholder="Írj le mindent, amit a könyvedről elképzelsz. Műfaj, cselekmény, főbb karakterek, hangulat, stílus stb." {...field} rows={12} />
+                                    </FormControl>
+                                    <FormMessage>{fieldErrors?.prompt?.[0]}</FormMessage>
+                                </FormItem>
+                            )}
+                        />
+
+                        <FormField
+                            control={form.control}
+                            name="numPages"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Oldalak száma: {numPages}</FormLabel>
+                                    <FormControl>
+                                        <>
+                                            <Input type="hidden" {...field} value={numPages} />
+                                            <Slider
+                                                defaultValue={[20]}
+                                                min={5}
+                                                max={100}
+                                                step={1}
+                                                onValueChange={(value) => setNumPages(value[0])}
+                                            />
+                                        </>
+                                    </FormControl>
+                                    <FormMessage>{fieldErrors?.numPages?.[0]}</FormMessage>
+                                </FormItem>
+                            )}
+                        />
+
+                        <Button type="submit" disabled={pending} className="w-full md:w-auto">
+                            {pending ? <Loader2 className="animate-spin" /> : 'Könyv generálása'}
+                        </Button>
+                    </form>
+                </Form>
+            </CardContent>
+        </Card>
+    );
 }

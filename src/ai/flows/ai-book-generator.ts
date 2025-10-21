@@ -50,7 +50,7 @@ const generateBookFlow = ai.defineFlow(
           {
             category: 'HARM_CATEGORY_HARASSMENT',
             threshold: 'BLOCK_NONE',
-g          },
+          },
           {
             category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
             threshold: 'BLOCK_NONE',

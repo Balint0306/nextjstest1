@@ -37,7 +37,6 @@ const generateBookFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input, {
-        model: 'gemini-1.5-flash',
         config: {
             safetySettings: [
                 {

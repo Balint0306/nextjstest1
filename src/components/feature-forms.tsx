@@ -193,7 +193,7 @@ export function FeedbackForm({ action }: { action: Action }) {
 
 
 type BookGeneratorFormProps = {
-    action: (prevState: FormState, formData: FormData) => Promise<FormState>;
+    action: (formData: FormData) => void;
     pending: boolean;
     fieldErrors?: { [key: string]: string[] | undefined };
 };
@@ -218,11 +218,9 @@ export function BookGeneratorForm({ action, pending, fieldErrors }: BookGenerato
             <CardContent>
                 <Form {...form}>
                     <form
-            action={(formData: FormData) => {
-              form.handleSubmit(() => action(form.getValues() as any, formData))();
-            }}
-            className="space-y-6"
-          >
+                        action={action}
+                        className="space-y-6"
+                    >
                         <FormField
                             control={form.control}
                             name="prompt"

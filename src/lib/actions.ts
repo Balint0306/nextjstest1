@@ -7,7 +7,8 @@ import { generateCharacterIdea } from '@/ai/flows/ai-character-idea-generator';
 import { aiAssistedSceneWriting } from '@/ai/flows/ai-assisted-scene-writing';
 import { writeFirstChapter } from '@/ai/flows/ai-first-chapter-writer';
 import { getAiFeedback } from '@/ai/flows/ai-feedback-on-text';
-import { storySchema, characterSchema, sceneSchema, novelSchema, feedbackSchema } from '@/ai/schemas';
+import { generateBook } from '@/ai/flows/ai-book-generator';
+import { storySchema, characterSchema, sceneSchema, novelSchema, feedbackSchema, bookGeneratorSchema } from '@/ai/schemas';
 
 type FormState = {
   result?: string;
@@ -35,6 +36,7 @@ export async function generateStoryIdeaAction(
     const { storyIdea } = await suggestStoryIdeas(validatedFields.data);
     return { result: storyIdea };
   } catch (e) {
+    console.error(e);
     return { error: 'Nem sikerült történetötletet generálni. Kérlek, próbáld újra.' };
   }
 }
@@ -59,6 +61,7 @@ export async function generateCharacterIdeaAction(
       const { characterIdea } = await generateCharacterIdea(validatedFields.data);
       return { result: characterIdea };
     } catch (e) {
+      console.error(e);
       return { error: 'Nem sikerült karakterötletet generálni. Kérlek, próbáld újra.' };
     }
 }
@@ -83,6 +86,7 @@ export async function writeSceneAction(
         const { generatedScene } = await aiAssistedSceneWriting(validatedFields.data);
         return { result: generatedScene };
     } catch (e) {
+        console.error(e);
         return { error: 'Nem sikerült a jelenetet megírni. Kérlek, próbáld újra.' };
     }
 }
@@ -109,6 +113,7 @@ export async function writeNovelAction(
         const { firstChapter } = await writeFirstChapter(validatedFields.data);
         return { result: firstChapter };
     } catch (e) {
+        console.error(e);
         return { error: 'Nem sikerült a regény fejezetét megírni. Kérlek, próbáld újra.' };
     }
 }
@@ -132,6 +137,33 @@ export async function getFeedbackAction(
         const { feedback } = await getAiFeedback(validatedFields.data);
         return { result: feedback };
     } catch (e) {
+        console.error(e);
         return { error: 'Nem sikerült visszajelzést kapni. Kérlek, próbáld újra.' };
+    }
+}
+
+export async function generateBookAction(
+    prevState: FormState,
+    formData: FormData
+): Promise<FormState> {
+    const validatedFields = bookGeneratorSchema.safeParse({
+        prompt: formData.get('prompt'),
+    });
+
+    if (!validatedFields.success) {
+        return {
+            error: 'Érvénytelen űrlapadatok.',
+            fieldErrors: validatedFields.error.flatten().fieldErrors,
+        };
+    }
+
+    try {
+        const book = await generateBook(validatedFields.data);
+        const formattedResult = `Cím: ${book.title}\n\n` + 
+            book.chapters.map(ch => `Fejezet: ${ch.title}\n\n${ch.content}`).join('\n\n---\n\n');
+        return { result: formattedResult };
+    } catch (e) {
+        console.error(e);
+        return { error: 'Nem sikerült a könyvet legenerálni. Kérlek, próbáld újra.' };
     }
 }

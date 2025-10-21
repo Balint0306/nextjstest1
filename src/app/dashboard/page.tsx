@@ -13,6 +13,7 @@ import {
   MessageSquareQuote,
   Users,
   BookCopy,
+  Sparkles,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -58,6 +59,13 @@ const features = [
     href: '/dashboard/outline',
     icon: ListTree,
     color: 'text-orange-400',
+  },
+  {
+    title: 'AI Könyvgenerátor',
+    description: 'Generálj egy teljes könyvet egyetlen ötlet alapján.',
+    href: '/dashboard/book-generator',
+    icon: Sparkles,
+    color: 'text-pink-400',
   },
   {
     title: 'AI Visszajelzés Szövegre',

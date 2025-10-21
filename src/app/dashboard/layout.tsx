@@ -21,6 +21,7 @@ import {
   PanelLeft,
   Users,
   BookCopy,
+  Sparkles,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -34,6 +35,7 @@ const navItems = [
   { href: '/dashboard/novel-writer', label: 'Regényíró', icon: BookOpen },
   { href: '/dashboard/book-editor', label: 'Könyvszerkesztő', icon: BookCopy },
   { href: '/dashboard/outline', label: 'Vázlatkészítő', icon: ListTree },
+  { href: '/dashboard/book-generator', label: 'Könyvgenerátor', icon: Sparkles },
   { href: '/dashboard/feedback', label: 'AI Visszajelzés', icon: MessageSquareQuote },
 ];
 

@@ -1,11 +1,11 @@
 
 'use client';
 
-import { useFormStatus } from 'react-dom';
+import { useFormStatus, useActionState } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useEffect, useActionState } from 'react';
+import { useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,7 +14,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-import { storySchema, sceneSchema, novelSchema, feedbackSchema, characterSchema } from '@/ai/schemas';
+import { storySchema, sceneSchema, novelSchema, feedbackSchema, characterSchema, bookGeneratorSchema } from '@/ai/schemas';
 
 type FormState = {
     result?: string;
@@ -79,7 +79,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
                                             <FormLabel>{fieldConfig.label}</FormLabel>
                                             <FormControl>
                                                 {fieldConfig.type === 'textarea' ? (
-                                                    <Textarea placeholder={fieldConfig.placeholder} {...field} rows={6} />
+                                                    <Textarea placeholder={fieldConfig.placeholder} {...field} rows={fieldConfig.name === 'prompt' ? 12 : 6} />
                                                 ) : (
                                                     <Input placeholder={fieldConfig.placeholder} {...field} />
                                                 )}
@@ -102,7 +102,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
                 </CardHeader>
                 <CardContent>
                     {state.result ? (
-                        <div className="prose prose-invert prose-p:text-foreground prose-headings:text-foreground whitespace-pre-wrap">
+                        <div className="prose prose-invert prose-p:text-foreground prose-headings:text-foreground whitespace-pre-wrap max-h-[60vh] overflow-y-auto">
                             {state.result}
                         </div>
                     ) : (
@@ -185,3 +185,15 @@ export function FeedbackForm({ action }: { action: any }) {
     />;
 }
 
+export function BookGeneratorForm({ action }: { action: any }) {
+    return <GenericForm
+        action={action}
+        schema={bookGeneratorSchema}
+        fields={[
+            { name: 'prompt', label: 'Könyv Ötlet', placeholder: 'Írj le mindent, amit a könyvedről elképzelsz. Műfaj, cselekmény, főbb karakterek, hangulat, stílus stb.', type: 'textarea' },
+        ]}
+        title="AI Könyvgenerátor"
+        description="Generálj egy teljes könyvet egyetlen részletes leírás alapján. Az AI létrehozza a címet és a fejezeteket."
+        buttonText="Könyv generálása"
+    />;
+}

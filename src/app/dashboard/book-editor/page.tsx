@@ -148,22 +148,24 @@ export default function BookEditorPage() {
               <CardDescription>Írd vagy szerkeszd a jelenet tartalmát.</CardDescription>
             </div>
             <div className="flex gap-2">
-                <Button variant="outline"><Wand2 className="mr-2" /> Folytatás</Button>
-                <Button variant="outline"><BookText className="mr-2" /> Elemzés</Button>
-                <Button variant="outline"><Bot className="mr-2" /> Fejezet Írása</Button>
+                <Button variant="outline"><Wand2 className="mr-2 h-4 w-4" /> Folytatás</Button>
+                <Button variant="outline"><BookText className="mr-2 h-4 w-4" /> Elemzés</Button>
+                <Button><Bot className="mr-2 h-4 w-4" /> Fejezet Írása</Button>
             </div>
           </div>
         </CardHeader>
         <CardContent className="flex-1 flex">
           {selectedScene ? (
-            <Textarea
-              placeholder="Kezdj el írni..."
-              className="w-full h-full resize-none text-base leading-relaxed"
-              value={selectedScene.content}
-              onChange={handleSceneContentChange}
-            />
+            <div className="w-full h-full rounded-md border border-input bg-transparent p-6 shadow-sm">
+                <Textarea
+                    placeholder="Kezdj el írni..."
+                    className="w-full h-full resize-none border-0 p-0 shadow-none focus-visible:ring-0 text-base font-body leading-relaxed"
+                    value={selectedScene.content}
+                    onChange={handleSceneContentChange}
+                />
+            </div>
           ) : (
-            <div className="flex items-center justify-center w-full h-full text-muted-foreground italic">
+            <div className="flex items-center justify-center w-full h-full border-dashed border-2 rounded-md text-muted-foreground italic">
               Válassz ki egy jelenetet a szerkesztéshez.
             </div>
           )}

@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 // Story Idea Schemas
@@ -62,6 +63,22 @@ export const AiFeedbackOnTextOutputSchema = z.object({
 });
 export type AiFeedbackOnTextOutput = z.infer<typeof AiFeedbackOnTextOutputSchema>;
 
+// Book Generator Schemas
+export const GenerateBookInputSchema = z.object({
+    prompt: z.string().describe('A detailed prompt outlining the book idea, including genre, plot points, character archetypes, and desired tone.'),
+});
+export type GenerateBookInput = z.infer<typeof GenerateBookInputSchema>;
+
+export const GenerateBookOutputSchema = z.object({
+    title: z.string().describe('The title of the generated book.'),
+    chapters: z.array(z.object({
+        title: z.string().describe('The title of the chapter.'),
+        content: z.string().describe('The full content of the chapter.'),
+    })).describe('An array of chapters that make up the book.'),
+});
+export type GenerateBookOutput = z.infer<typeof GenerateBookOutputSchema>;
+
+
 // Form Schemas for actions.ts
 export const storySchema = z.object({
   genre: z.string().min(1, 'A műfaj megadása kötelező.'),
@@ -86,4 +103,8 @@ export const novelSchema = z.object({
 
 export const feedbackSchema = z.object({
     text: z.string().min(1, 'Az értékelendő szöveg megadása kötelező.'),
+});
+
+export const bookGeneratorSchema = z.object({
+    prompt: z.string().min(1, 'Az ötlet megadása kötelező.'),
 });

@@ -165,7 +165,7 @@ export async function generateBookAction(
         return { book };
     } catch (e) {
         console.error(e);
-        const errorMessage = e instanceof Error ? e.message : 'Ismeretlen hiba történt.';
+        const errorMessage = e instanceof Error ? e.message : String(e);
         return { error: `Nem sikerült a könyvet legenerálni. Hiba: ${errorMessage}` };
     }
 }

@@ -1,11 +1,11 @@
 
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -41,7 +41,7 @@ function SubmitButton({ buttonText }: { buttonText: string }) {
 }
 
 function GenericForm({ action, schema, fields, title, description, buttonText }: FormComponentProps) {
-    const [state, formAction] = useFormState(action, {});
+    const [state, formAction] = useActionState(action, {});
     const { toast } = useToast();
 
     const form = useForm({
@@ -184,3 +184,4 @@ export function FeedbackForm({ action }: { action: any }) {
         buttonText="Visszajelzés kérése"
     />;
 }
+

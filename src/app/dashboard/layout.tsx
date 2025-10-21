@@ -20,6 +20,7 @@ import {
   MessageSquareQuote,
   PanelLeft,
   Users,
+  BookCopy,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -31,6 +32,7 @@ const navItems = [
   { href: '/dashboard/character-ideas', label: 'Karakterötletek', icon: Users },
   { href: '/dashboard/scene-writer', label: 'Jelenetíró', icon: FileText },
   { href: '/dashboard/novel-writer', label: 'Regényíró', icon: BookOpen },
+  { href: '/dashboard/book-editor', label: 'Könyvszerkesztő', icon: BookCopy },
   { href: '/dashboard/outline', label: 'Vázlatkészítő', icon: ListTree },
   { href: '/dashboard/feedback', label: 'AI Visszajelzés', icon: MessageSquareQuote },
 ];

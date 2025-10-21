@@ -12,6 +12,7 @@ import {
   ListTree,
   MessageSquareQuote,
   Users,
+  BookCopy,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -43,6 +44,13 @@ const features = [
     href: '/dashboard/novel-writer',
     icon: BookOpen,
     color: 'text-purple-400',
+  },
+  {
+    title: 'Könyvszerkesztő',
+    description: 'Írj és szerkessz könyveket egy interaktív, AI-alapú felületen.',
+    href: '/dashboard/book-editor',
+    icon: BookCopy,
+    color: 'text-teal-400',
   },
   {
     title: 'Vázlatkészítő Eszköz',

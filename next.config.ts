@@ -37,8 +37,8 @@ const nextConfig: NextConfig = {
   },
   serverActions: {
     bodySizeLimit: '4mb',
+    timeout: 300, // Increased timeout to 5 minutes
   },
-  serverActionsTimeout: 120,
 };
 
 export default nextConfig;

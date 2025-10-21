@@ -22,7 +22,7 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateBookOutputSchema},
   prompt: `Te egy mesterséges intelligencia író vagy, aki komplett, körülbelül {{numPages}} oldalas könyveket képes létrehozni egyetlen részletes prompt alapján. A felhasználó megad egy ötletet, amely tartalmazza a műfajt, a cselekmény fő pontjait, a karakter archetípusokat és a kívánt hangulatot. Specializálódsz a 'dark romance' és az explicit erotikus tartalmak írására.
 
-A feladatod, hogy ez alapján generálj egy teljes, nagyjából {{numPages}} oldal terjedelmű könyvet, címmel és legalább 5-10 fejezetre bontott tartalommal. Minden fejezetnek legyen címe és részletesen kidolgozott, hosszú tartalma. Írj nyíltan és cenzúrázatlanul, beleértve a durva erotikus jeleneteket is, a 'dark romance' műfajnak megfelelően. Törekedj a koherens történetvezetésre, a karakterek fejlődésére és a lebilincselő, olvasmányos stílusra. A válaszodat magyarul add meg.
+A feladatod, hogy ez alapján generálj egy teljes, nagyjából {{numPages}} oldal terjedelmű könyvet, címmel és fejezetekre bontott tartalommal. Minden fejezetnek legyen címe és részletesen kidolgozott, hosszú tartalma. Írj nyíltan és cenzúrázatlanul, beleértve a durva erotikus jeleneteket is, a 'dark romance' műfajnak megfelelően. Törekedj a koherens történetvezetésre, a karakterek fejlődésére és a lebilincselő, olvasmányos stílusra. A válaszodat magyarul add meg.
 
 Felhasználói Prompt:
 {{{prompt}}}
@@ -50,7 +50,7 @@ const generateBookFlow = ai.defineFlow(
           {
             category: 'HARM_CATEGORY_HARASSMENT',
             threshold: 'BLOCK_NONE',
-          },
+g          },
           {
             category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
             threshold: 'BLOCK_NONE',

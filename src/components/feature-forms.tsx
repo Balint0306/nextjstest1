@@ -23,8 +23,10 @@ type FormState = {
     fieldErrors?: { [key: string]: string[] | undefined };
 };
 
+type Action = (prevState: FormState, formData: FormData) => Promise<FormState>;
+
 type FormComponentProps = {
-    action: (prevState: FormState, formData: FormData) => Promise<FormState>;
+    action: Action;
     schema: z.AnyZodObject;
     fields: { name: string; label: string; placeholder: string; type: 'input' | 'textarea' }[];
     title: string;
@@ -116,7 +118,7 @@ function GenericForm({ action, schema, fields, title, description, buttonText }:
 }
 
 // Specific Form Components
-export function StoryIdeaForm({ action }: { action: any }) {
+export function StoryIdeaForm({ action }: { action: Action }) {
     return <GenericForm
         action={action}
         schema={storySchema}
@@ -130,7 +132,7 @@ export function StoryIdeaForm({ action }: { action: any }) {
     />;
 }
 
-export function CharacterIdeaForm({ action }: { action: any }) {
+export function CharacterIdeaForm({ action }: { action: Action }) {
     return <GenericForm
         action={action}
         schema={characterSchema} 
@@ -144,7 +146,7 @@ export function CharacterIdeaForm({ action }: { action: any }) {
     />;
 }
 
-export function SceneWriterForm({ action }: { action: any }) {
+export function SceneWriterForm({ action }: { action: Action }) {
     return <GenericForm
         action={action}
         schema={sceneSchema}
@@ -158,7 +160,7 @@ export function SceneWriterForm({ action }: { action: any }) {
     />;
 }
 
-export function NovelWriterForm({ action }: { action: any }) {
+export function NovelWriterForm({ action }: { action: Action }) {
     return <GenericForm
         action={action}
         schema={novelSchema}
@@ -173,7 +175,7 @@ export function NovelWriterForm({ action }: { action: any }) {
     />;
 }
 
-export function FeedbackForm({ action }: { action: any }) {
+export function FeedbackForm({ action }: { action: Action }) {
     return <GenericForm
         action={action}
         schema={feedbackSchema}
@@ -186,7 +188,7 @@ export function FeedbackForm({ action }: { action: any }) {
     />;
 }
 
-export function BookGeneratorForm({ action }: { action: any }) {
+export function BookGeneratorForm({ action }: { action: Action }) {
     return <GenericForm
         action={action}
         schema={bookGeneratorSchema}

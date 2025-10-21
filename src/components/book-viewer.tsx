@@ -102,8 +102,8 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
               {book.title}
             </h2>
             <div className="flex-1 flex flex-col w-full">
-              <Carousel setApi={setApi} className="flex-1 w-full">
-                <CarouselContent className="h-full">
+              <Carousel setApi={setApi} className="flex-1 flex flex-col w-full">
+                <CarouselContent className="flex-1">
                   {pages.map((page, index) => (
                     <CarouselItem key={index} className="h-full">
                       <div className="p-1 h-full">
@@ -113,10 +113,9 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                               {page.chapterTitle}
                             </h3>
                           )}
-                          {/* Map over lines to create paragraphs */}
                           {page.content.split('\n').map((line, i) => (
                               <p key={i} className="mb-4 last:mb-0">
-                                {line || '\u00A0'}{/* Render non-breaking space for empty lines */}
+                                {line || '\u00A0'}
                               </p>
                           ))}
                         </div>
@@ -124,18 +123,14 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
+                 <div className="flex items-center justify-center gap-4 mt-4">
+                    <CarouselPrevious className="static -translate-x-0 -translate-y-0" />
+                    <div className="text-center text-sm text-muted-foreground">
+                      {current > 0 ? `${current} / ${count} oldal` : ''}
+                    </div>
+                    <CarouselNext className="static -translate-x-0 -translate-y-0" />
+                  </div>
               </Carousel>
-              <div className="flex items-center justify-center gap-4 mt-4">
-                <Button variant="outline" size="icon" onClick={() => api?.scrollPrev()} disabled={!api?.canScrollPrev()}>
-                  <CarouselPrevious className="static -translate-x-0 -translate-y-0" />
-                </Button>
-                <div className="text-center text-sm text-muted-foreground">
-                  {current > 0 ? `${current} / ${count} oldal` : ''}
-                </div>
-                <Button variant="outline" size="icon" onClick={() => api?.scrollNext()} disabled={!api?.canScrollNext()}>
-                  <CarouselNext className="static -translate-x-0 -translate-y-0" />
-                </Button>
-              </div>
             </div>
           </div>
         );

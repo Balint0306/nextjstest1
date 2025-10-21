@@ -6,6 +6,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { useEffect, useState } from 'react';
 import type { GenerateBookOutput } from '@/ai/schemas';
 import { Loader2 } from 'lucide-react';
+import { Button } from './ui/button';
 
 interface BookViewerProps {
     book?: GenerateBookOutput;
@@ -96,30 +97,47 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
         }
 
         return (
-            <div className="flex flex-col h-full">
-                <h2 className="text-2xl font-bold font-headline text-center mb-2">{book.title}</h2>
-                <Carousel setApi={setApi} className="flex-1 w-full relative px-12">
-                    <CarouselContent className="h-full">
-                        {pages.map((page, index) => (
-                            <CarouselItem key={index} className="h-full">
-                                <div className="p-1 h-full">
-                                    <div className="bg-muted/30 p-6 md:p-10 rounded-lg h-full overflow-y-auto font-body text-base leading-relaxed flex flex-col">
-                                        {page.isFirstPageOfChapter && (
-                                            <h3 className="text-2xl font-bold font-headline text-center mb-6">{page.chapterTitle}</h3>
-                                        )}
-                                        <p className="whitespace-pre-wrap">{page.content}</p>
-                                    </div>
-                                </div>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                    <CarouselPrevious className="left-0" />
-                    <CarouselNext className="right-0" />
-                </Carousel>
-                <div className="py-2 text-center text-sm text-muted-foreground">
-                    {current > 0 ? `${current} / ${count} oldal` : ''}
+          <div className="flex flex-col h-full w-full">
+            <h2 className="text-2xl font-bold font-headline text-center mb-4">
+              {book.title}
+            </h2>
+            <div className="flex-1 flex flex-col w-full">
+              <Carousel setApi={setApi} className="flex-1 w-full">
+                <CarouselContent className="h-full">
+                  {pages.map((page, index) => (
+                    <CarouselItem key={index} className="h-full">
+                      <div className="p-1 h-full">
+                        <div className="bg-muted/30 p-6 md:p-10 rounded-lg h-full overflow-y-auto font-body text-base leading-relaxed flex flex-col">
+                          {page.isFirstPageOfChapter && (
+                            <h3 className="text-2xl font-bold font-headline text-center mb-6">
+                              {page.chapterTitle}
+                            </h3>
+                          )}
+                          {/* Map over lines to create paragraphs */}
+                          {page.content.split('\n').map((line, i) => (
+                              <p key={i} className="mb-4 last:mb-0">
+                                {line || '\u00A0'}{/* Render non-breaking space for empty lines */}
+                              </p>
+                          ))}
+                        </div>
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
+              <div className="flex items-center justify-center gap-4 mt-4">
+                <Button variant="outline" size="icon" onClick={() => api?.scrollPrev()} disabled={!api?.canScrollPrev()}>
+                  <CarouselPrevious className="static -translate-x-0 -translate-y-0" />
+                </Button>
+                <div className="text-center text-sm text-muted-foreground">
+                  {current > 0 ? `${current} / ${count} oldal` : ''}
                 </div>
+                <Button variant="outline" size="icon" onClick={() => api?.scrollNext()} disabled={!api?.canScrollNext()}>
+                  <CarouselNext className="static -translate-x-0 -translate-y-0" />
+                </Button>
+              </div>
             </div>
+          </div>
         );
     };
 
@@ -130,7 +148,7 @@ export function BookViewer({ book, pending, error }: BookViewerProps) {
                 <CardTitle className="font-headline">Eredmény</CardTitle>
                 <CardDescription>A generált könyv itt jelenik meg. Lapozhatsz az oldalak között.</CardDescription>
             </CardHeader>
-            <CardContent className="flex-1 flex items-center justify-center">
+            <CardContent className="flex-1 flex items-center justify-center p-4 md:p-6">
                 {renderContent()}
             </CardContent>
         </Card>
